@@ -1,0 +1,147 @@
+/* Freiwillige Waldschätze. Das Raster bleibt auch bei schmalen Dialogen quadratisch. */
+#forest-open{margin-top:12px;padding:4px 11px 4px 7px;background:linear-gradient(130deg,#fffefa,#ffefc9da);border:1px solid #fff9d8;box-shadow:0 2px 6px #60370624,inset 0 0 0 1px #e6bf7066;color:#4e360d;font-weight:700}
+#forest-count,#forest-total{background:#ffefbd;color:#654008;border:1px solid #dfb65587;padding:3px 9px;border-radius:20px;font-size:var(--small);font-weight:750;white-space:nowrap}
+#forest{width:min(919px,96vw);max-width:96vw;max-height:94dvh;padding:24px;color:var(--text);background:linear-gradient(138deg,#fffdf0f7,#f3fcf4f3 45%,#daefebf5);box-shadow:0 22px 65px #09291e4a,inset 0 1px 3px white}
+#forest button{font-size:calc(14px * var(--scale))}
+.forest-head{display:flex;align-items:center;gap:12px;margin:0 46px 16px 0}
+#forest-title{font-size:calc(25px * var(--scale))}
+#forest-total{margin-left:auto}
+#forest-close{width:44px;font-size:22px!important}
+#forest-picks,.forest-panes,.forest-modes{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#forest-picks button{padding:7px;min-height:68px;border-radius:18px;border:1px solid #aec5b955;color:#365254;line-height:1.22;background:#ffffffa8;font-weight:650}
+#forest-picks img{width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 3px 3px #71491130)}
+#forest-picks button:disabled{opacity:1;background:#ffffff59;color:#51665c;font-size:var(--small)}
+#forest-picks button:disabled img{filter:grayscale(.95);opacity:.5}
+#forest-picks button.earned{color:#684408;background:#fff2cb}
+#forest-picks [aria-pressed=true]{background:linear-gradient(135deg,#127d66,#005745);color:white;box-shadow:0 3px 10px #02443427}
+#forest-picks .earned[aria-pressed=true]{border:2px solid #c79732}
+.forest-panes{grid-template-columns:1.06fr 1fr;gap:22px;margin-top:20px}
+.forest-panes section{min-width:0}
+#forest-name{margin:0;font-size:calc(21px * var(--scale));letter-spacing:-.03em}
+#forest-task{margin:5px 0 14px;min-height:2.9em}
+#forest-map{position:relative;display:grid;grid-template-columns:repeat(7,1fr);aspect-ratio:7/4;border-radius:16px;overflow:hidden;background:#bed383 url(../ressources/graphics/spiel/welt/wiese.png) center/cover;box-shadow:0 0 0 1px #375c3030}
+.forest-cell{position:relative;min-width:0;min-height:0;background:#bee19744;box-shadow:inset 0 0 0 .55px #30481451;text-align:center}
+.forest-cell:nth-child(odd){background:#f9f6b867}
+.forest-cell.visited{background:#ffe5a382}
+.forest-cell.visited:not(.here)::after{content:'';position:absolute;inset:43%;background:#22604c96;border-radius:50%}
+.forest-cell img,#forest-piko{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.forest-cell.bundle{background:#ffefb685}
+.forest-cell.bundle img{filter:drop-shadow(0 1px 2px #fffed1) drop-shadow(0 1px 2px #613a19)}
+.forest-cell.target{background:#fff28f99;box-shadow:inset 0 0 0 2px #c08521;border-radius:22%}
+.forest-cell.target img{width:84%;height:84%;inset:8%;filter:drop-shadow(0 1px 3px #6c4608aa)}
+.forest-cell.here img{width:48%;height:48%;inset:0 0 auto auto;z-index:2}
+#forest-piko{width:calc(100% / 7);height:25%;filter:drop-shadow(0 2px 2px #43341c66)}
+#forest-piko.left{transform:scaleX(-1)}
+@media(prefers-reduced-motion:no-preference){
+ #forest-piko{transition:top .28s ease,left .28s ease}
+ .won .target img{animation:treasure .65s ease-out .24s}
+ @keyframes treasure{50%{transform:scale(1.7) rotate(12deg)}}
+}
+#forest-state{margin:8px 0 0;color:#265043;font-size:.92em;font-weight:600}
+#forest-tip{margin:0}
+#forest-tip p{margin:0;line-height:1.4}
+.forest-modes{grid-template-columns:1fr 1fr;background:#dbebe4;gap:2px;border-radius:22px;padding:3px}
+.forest-modes button{min-height:38px;padding:5px 7px;box-shadow:none;background:none;border:none;color:#295040}
+.forest-modes [aria-pressed=true]{background:#fff;box-shadow:0 2px 5px #003d2722;font-weight:700}
+#forest-actions,.forest-controls{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0}
+#forest-actions button{font:600 calc(14px * var(--scale))/1.2 Consolas,monospace;color:#125245;min-height:38px;padding:7px 10px}
+#forest:has(#forest-plan[aria-pressed=true]) #forest-actions button{font-family:inherit;font-size:calc(var(--small) * var(--scale))}
+#forest-code,#forest-rows{display:block;position:relative;width:100%;height:212px;background:white;border-radius:14px;border:1px solid #90b4a6;color:var(--text);overflow:auto}
+#forest-code{padding:12px;resize:vertical;min-height:130px;font:600 calc(16px * var(--scale))/1.55 Consolas,monospace}
+#forest-code.tracing{background-image:linear-gradient(#cef1dd,#cef1dd);background-size:100% 1lh;background-position:0 calc(12px + var(--forest-line) * 1lh);background-repeat:no-repeat;background-attachment:local}
+#forest-rows:has(div){padding:0}
+#forest-rows{padding:16px;font-weight:550}
+#forest-rows>div{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 4px 13px;border-bottom:1px solid #90b4a6}
+#forest-rows .active{background:#cef1dd;box-shadow:inset 4px 0 #087465}
+#forest-rows button{padding:2px;min-height:34px;width:34px;flex:none;font-size:18px}
+#forest-note{min-height:2.8em;font-weight:600;overflow-wrap:anywhere;line-height:1.4}
+#forest-note.issue{color:#8e3414}
+#forest-note.success{color:#664004;background:#fff2cb;border-radius:12px;padding:9px 12px}
+@media(max-width:760px){
+ #forest{padding:14px;max-height:96dvh;border-radius:20px}
+ .forest-head{gap:7px;margin-bottom:10px}
+ .forest-head img{width:39px;height:39px}
+ .forest-head .kicker{font-size:var(--small)}
+ #forest-title{font-size:20px}
+ #forest-close{top:9px;right:9px}
+ #forest-picks{gap:5px}
+ #forest-picks button{flex-direction:column;gap:4px;padding:6px 2px;border-radius:13px;font-size:var(--small)}
+ #forest-picks button:disabled{font-size:var(--small);overflow-wrap:anywhere}
+ #forest-picks img{width:34px;height:34px}
+ .forest-panes{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+ #forest-map{max-width:min(100%,46dvh,350px);margin-inline:auto}
+ #forest-state{float:left;font-size:var(--small);margin:6px 5px 6px 0}
+ #forest-tip summary{width:fit-content;margin-left:auto;padding:6px 0;font-size:var(--small)}
+ @media(max-width:350px){#forest-state,#forest-tip summary{font-size:var(--small)}}
+ #forest-tip p{clear:both}
+ #forest #forest-actions button{min-width:0;font-size:clamp(var(--small),3.35vw,14px);padding-inline:6px}
+ #forest:has(#forest-plan[aria-pressed=true]) #forest-actions button{padding-inline:7px;font-size:var(--small)}
+ #forest .forest-controls{margin-bottom:4px}
+ #forest-task{min-height:0;margin:3px 0 9px}
+ #forest-actions,.forest-controls{gap:5px;margin:8px 0}
+ .forest-controls button,#forest-actions button{padding:5px 8px;font-size:var(--small)}
+ #forest-code,#forest-rows{height:clamp(92px,14dvh,136px)}
+ #forest-note{font-size:.94em}
+}
+@media(max-width:410px){
+ #forest-total{font-size:var(--small);padding:3px 6px}
+ .forest-head{flex-wrap:wrap}
+ .forest-head img{display:none}
+}
+
+/* Sammelrunde am Waldtor */
+#harvest-open{margin-top:12px;padding:4px 11px 4px 7px;background:linear-gradient(130deg,#fffefa,#def5e6);border:1px solid #e8ffef;color:#114c37;font-weight:700}
+#harvest-count{background:#c9eedb;border:1px solid #aed5c4;padding:3px 9px;border-radius:20px;font-size:var(--small);font-weight:750}
+#forest.harvest #forest-picks strong{overflow-wrap:anywhere}
+#forest #pick-picknick strong{font-family:inherit;font-size:16px}
+#harvest-insert{font-size:14px;font-weight:600;color:#125245;min-width:0;border-radius:20px;padding:6px 9px;border:1px solid #bfd4cb;background:#ffffffdb}
+.harvest #forest-picks strong{font:700 19px/1.3 Consolas,monospace}
+.harvest #forest-picks span{overflow-wrap:anywhere}
+#harvest-bag{display:flex;align-items:center;gap:8px;background:#ffffffba;padding:6px 9px;border-radius:16px;margin-top:10px;border:1px solid #cddfd6}
+#harvest-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex:auto;max-width:245px}
+#harvest-slots span{display:grid;place-items:center;aspect-ratio:1;border:1px solid #b6d2c4;border-radius:9px;background:#dfece684;min-width:0}
+#harvest-slots span:has(img){background:#fff5da;border-color:#e4ba65}
+#harvest-slots img{width:90%;height:90%;object-fit:contain;min-height:0}
+#harvest-amount{margin-left:auto;color:#174e3c;font-size:15px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ #harvest-slots img{animation:pack .32s ease-out}
+ @keyframes pack{from{transform:translateY(-9px) scale(.5);opacity:.2}70%{transform:scale(1.13)}}
+}
+.harvest .forest-status{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px}
+.harvest #forest-state{margin:0}
+#harvest-path{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+#harvest-path select,#harvest-header select{padding:5px 7px;min-height:36px;border-radius:10px;color:inherit;background:#fff;border:1px solid #9dbdaf;font-size:inherit;max-width:100%}
+#harvest-header{background:#e8f4ec;border:1px solid #87ab9a;padding:6px 9px;border-radius:14px 14px 0 0;font-weight:650}
+#harvest-header.active{background:#c7ebd8;box-shadow:inset 4px 0 #087465}
+#harvest-header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.harvest #forest-rows{height:150px;border-radius:0 0 13px 13px;border-top:none;border-left:18px solid #c4dece}
+#forest #harvest-example{margin-top:8px}
+#harvest-quiz{margin:6px 0 0;background:#ffffff96;padding:0 12px;border-radius:12px}
+#harvest-quiz summary{padding:9px 0}
+#harvest-quiz > p{margin:0;line-height:1.35;padding:0 0 8px}
+#harvest-quiz .row{flex-wrap:wrap;gap:6px}
+#harvest-quiz button{min-width:64px;min-height:36px;font-weight:650}
+#harvest-quiz #harvest-reply:not(:empty){padding-top:10px;font-weight:600}
+#harvest-quiz .right{color:#0a5b37}
+#harvest-quiz .again{color:#874311}
+#forest.harvest #forest-state{overflow-wrap:anywhere;max-width:100%}
+@media(max-width:760px){
+ .harvest #forest-picks button{gap:2px;padding:5px;min-height:54px}
+ #forest #pick-picknick strong{font-size:var(--small)}
+ #harvest-insert{font-size:var(--small);padding:4px 6px}
+ .harvest #forest-picks img{grid-row:span 2;align-self:center}
+ .harvest #forest-picks strong{font-size:16px}
+ .harvest #forest-picks span{font-size:var(--small)}
+ .harvest #forest-task{line-height:1.28;font-size:14px}
+ .harvest #forest-name{font-size:18px}
+ .harvest #forest-map{max-width:min(100%,40dvh,350px)}
+ #harvest-bag{padding:4px 6px;gap:4px;margin:6px auto 0;max-width:350px}
+ #harvest-bag>img{width:32px;height:32px}
+ #harvest-slots{max-width:184px;gap:3px}
+ #harvest-amount,#harvest-path,#harvest-header{font-size:var(--small)}
+ .harvest #forest-tip summary{margin:0}
+ .harvest #forest-rows{height:100px;border-left-width:12px}
+ .harvest .forest-status{margin:4px 0 0}
+ .harvest #forest-actions{margin:5px 0}
+ #harvest-header{padding:4px}
+}

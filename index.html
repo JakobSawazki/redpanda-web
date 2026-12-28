@@ -1,0 +1,721 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RedPanda · Piko und der Flüsterwald</title>
+<link rel="icon" href="ressources/graphics/spiel/piko/piko.png"><link rel="stylesheet" href="src/design.css"><link rel="stylesheet" href="src/forest.css">
+<link rel="stylesheet" href="src/workspace.css">
+<main><section class="card landscape"><header>
+
+<div id="location"><div class="kicker" id="chapter">Kapitel 1</div><h1 id="place">Bambusdorf</h1></div><div class="heading-actions"><button type="button" id="return-world" hidden>Zurück ins Bambusdorf</button><button type="button" id="options" aria-label="Optionen" title="Weltgröße"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg></button></div><div class="profile-actions"><strong id="xp">0 XP</strong>
+<button id="save" type="button" aria-label="Spielstand speichern" title="Spielstand speichern (Alt+S)" aria-keyshortcuts="Alt+S"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h12l5 5v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM7 3v6h9V3M7 21v-7h10v7"/></svg>Speichern</button>
+<button type="button" id="menu-button" popovertarget="app-menu" aria-controls="app-menu">☰ Menü</button>
+<nav id="app-menu" popover="auto" aria-label="RedPanda-Menü">
+<button id="load" type="button" aria-label="Spielstand laden" title="Spielstand laden (Alt+O)" aria-keyshortcuts="Alt+O"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5a1 1 0 0 1 1-1h5l2 3h8a1 1 0 0 1 1 1v2M3 19l3-9h16l-3 10H4Z"/></svg>Laden</button>
+<button id="mail" type="button" aria-label="Spielstand teilen" title="Spielstand per E-Mail teilen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>E-Mail</button>
+<button id="prefs" title="Darstellung" aria-label="Darstellung"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Darstellung</button>
+<button id="fullscreen" type="button" title="Vollbild" aria-label="Vollbild" aria-pressed="false" hidden>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 3H4a1 1 0 0 0-1 1v5m12-6h5a1 1 0 0 1 1 1v5M3 15v5a1 1 0 0 0 1 1h5m6 0h5a1 1 0 0 0 1-1v-5"/>
+    <path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/>
+  </svg>
+Vollbild</button>
+<input type="file" id="save-file" accept=".json,application/json" hidden>
+<button id="profile-button" aria-label="Profil" type="button" aria-haspopup="dialog" title="Schülerprofil">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0Z"/></svg>
+<span id="student-label">Profil</span></button>
+<button type="button" id="open-valley" aria-label="Die Welt von Piko" aria-haspopup="dialog" title="Die Welt von Piko">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="17.5" cy="5.5" r="2.5"/>
+  <path d="M2 20 9 6l7 14H2Zm11-6 3.5-4L22 20h-6M6.5 11l2.2 1.6 2.2-2.8"/>
+</svg>
+Weltkarte</button>
+<button id="about" aria-label="Über RedPanda"><img width="24" height="24" src="ressources/graphics/spiel/piko/piko.png" alt="">Über RedPanda</button>
+<div id="feedback-menu" class="give-feedback" hidden></div></nav></div></header>
+
+<button id="resize" type="button" aria-controls="board" title="Breite ändern · Ziehen oder Pfeiltasten · Doppelklick für Standardbreite" aria-label="Breite der Weltansicht anpassen"></button><div class="world"><div><h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6-12v15"/></svg>Pikos Welt</h2><div class="row" id="tools" aria-label="Welt bearbeiten"></div><div class="viewport"><canvas id="board" tabindex="0" aria-description="Mausrad zum Zoomen · Ziehen zum Verschieben" aria-label="Pikos Rasterwelt. Mit WASD oder Pfeiltasten laufen, mit R auf der Stelle nach links drehen, mit E oder Enter benutzen. Zoom mit Plus und Minus, verschieben mit Umschalt und Pfeiltasten, Standardansicht mit 0."></canvas><div id="object-tip" role="tooltip" hidden></div><button type="button" id="world-reset" title="Aufgabe zurücksetzen" aria-label="Aufgabe zurücksetzen"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .8 6"/></svg>Aufgabe zurücksetzen</button><button type="button" id="fit" title="Standardansicht (0)" aria-label="Standardansicht"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="2"/></svg>Ansicht</button><output id="zoom-level" aria-label="Zoom">100 %</output></div><div class="map-footer"><div class="note field-info"><span id="standing" role="status"></span> <span id="status" role="status"></span></div>
+<div id="energy" role="meter" aria-label="Pikos Energie" aria-valuemin="0" aria-valuemax="100">
+<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#fff4" stroke-width="3"/><circle id="energy-arc" cx="18" cy="18" r="15" fill="none" stroke="#baf283" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 18 18)"/><path fill="#fff5be" d="M20 7 11 20h6l-1 9 9-14h-6Z"/></svg>
+</div></div><div class="row touchpad" id="touchpad" aria-label="Piko steuern"></div></div><div class="sidebar"><section class="quest" id="quest" aria-labelledby="quest-title">
+<div id="speech" aria-live="polite"><img id="greeting-piko" src="ressources/graphics/spiel/piko/piko-spielfigur.png" alt=""><span id="words"></span><button id="reply" class="primary">Hallo!</button></div>
+<div id="voice-bubble" hidden>
+  <img src="ressources/graphics/spiel/piko/piko-spielfigur.png" alt="Piko">
+  <span id="voice-words" role="status"></span><div class="effect" role="status" id="gift-scene" hidden></div>
+  <form id="voice-question" hidden><input id="voice-answer" maxlength="40" autocomplete="off" aria-labelledby="voice-words" required><button class="primary">OK</button></form>
+</div>
+<div class="mission"><div class="quest-heading">
+  <div id="quest-progress" role="progressbar" tabindex="0" aria-label="Gelöste Quests am aktuellen Ort" aria-valuemin="0">
+    <img src="ressources/graphics/spiel/objekte/quest.png" alt="">
+    <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-width="5">
+      <defs><linearGradient id="quest-gold" x2="1" y2="1"><stop stop-color="#b97504"/><stop offset=".35" stop-color="#ffdf61"/><stop offset=".65" stop-color="#efa313"/><stop offset="1" stop-color="#ffdf66"/></linearGradient></defs>
+      <circle cx="32" cy="32" r="28" stroke="#1b493d38"/>
+      <circle id="quest-arc" cx="32" cy="32" r="28" transform="rotate(-90 32 32)" pathLength="100" stroke="url(#quest-gold)" stroke-dasharray="100" stroke-dashoffset="100"/>
+    </svg>
+    <span id="quest-tip" aria-hidden="true"></span>
+  </div>
+  <div><div class="kicker" id="task-number"></div><h2 id="quest-title"></h2></div>
+</div><p id="quest-text" role="status"></p><div class="effect" role="status" id="gate-scene" hidden></div>
+<div id="mission-tools"></div>
+<div id="feedback-end" class="give-feedback" hidden></div>
+<button id="quest-retry" class="primary" hidden>Weiter →</button></div>
+<div id="voice-tips" hidden>
+  <p id="voice-predict"></p>
+
+  <button id="voice-leave" hidden>Zurück zum Abenteuer</button>
+</div>
+<button id="voice-catch" hidden>Sprechquests nachholen</button>
+<div class="quest-more"><select id="destination" aria-label="Reiseziel" hidden><option value="village">Kapitel 1 · Bambusdorf</option><option value="gate">Kapitel 2 · Waldtor</option></select>
+<details id="loop-help" hidden>
+  <summary>Vorhersagen und vergleichen</summary>
+  <pre id="loop-example"></pre>
+  <p id="loop-hint"></p>
+  <form id="loop-prediction">
+    <div id="loop-questions"></div>
+    <button type="submit">Vorhersage prüfen</button>
+  </form>
+  <p id="loop-answer" role="status" hidden></p>
+</details>
+<div id="gate-tests" role="status" hidden></div>
+<p id="gate-observation" class="note" hidden></p>
+<details id="gate-replay" hidden>
+  <summary>Testweg Schritt für Schritt</summary>
+  <select id="gate-route" aria-label="Testweg zum Waldtor"></select>
+  <div id="gate-track" aria-hidden="true"></div>
+  <div role="status" aria-atomic="true">
+    <strong id="gate-position"></strong>
+    <p id="gate-event"></p>
+  </div>
+  <div class="row">
+    <button type="button" id="gate-first">Anfang</button>
+    <button type="button" id="gate-back">Zurück</button>
+    <button type="button" id="gate-forward">Vor</button>
+    <button type="button" id="gate-condition" hidden>Zur letzten Bedingung</button>
+  </div>
+</details>
+<div id="route-list" class="row" hidden></div>
+<button id="dev-skip" type="button" hidden>⏭ Quest überspringen</button> <button id="another-route" hidden>↺ Anderer Weg · +5 XP</button>
+<details id="more"><summary id="more-toggle">Mehr üben</summary>
+<button id="harvest-open" type="button" aria-haspopup="dialog" hidden><img alt="" src="ressources/graphics/spiel/objekte/frucht.png" width="36" height="36"><span>Sammelrunde</span><span id="harvest-count"></span></button>
+<button id="forest-open" type="button" aria-haspopup="dialog" hidden><img alt="" src="ressources/graphics/spiel/objekte/kompass.png" width="38" height="38"><span>Waldschätze</span><span id="forest-count"></span></button>
+<button id="pantry-open" type="button" aria-haspopup="dialog" hidden><img alt="" src="ressources/graphics/spiel/objekte/bambus.png" width="26" height="26"><span id="pantry-open-label">Vorratskammer</span><span id="pantry-count" hidden></span></button>
+<button id="writing-open" type="button" aria-haspopup="dialog" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 1-5L16 4l4 4L9 19zM13 7l4 4M13 21h7"/></svg>Schreibwerkstatt<span id="writing-count" hidden></span></button></details></div></section>
+<aside class="inventory"><button id="backpack" aria-label="Rucksack" title="Rucksack" aria-expanded="false" aria-controls="slots"><img src="ressources/graphics/spiel/objekte/rucksack.png" alt=""></button><div id="slots" hidden></div><div id="bag"></div><p class="note"><kbd>WASD</kbd> oder Pfeiltasten zum Laufen<br><kbd>R</kbd> für 90° nach links<br><kbd>E</kbd> oder <kbd>Enter</kbd> für Aktionen</p></aside></div></div>
+<div id="desk">
+<div class="desk-tabs" role="group" aria-label="Arbeitsbereich">
+<button id="show-code" aria-pressed="true">Python</button>
+<button id="show-plan" aria-pressed="false">Struktogramm</button>
+<button id="compare-drafts">Vergleichen</button>
+</div>
+<div class="lab" id="voice-lab" hidden>
+  <section class="card"><h2>Python-Editor</h2>
+    <div class="row playback" role="group" aria-label="Programmsteuerung"><button id="voice-run" class="primary">Start</button><button id="voice-step">Schritt</button><button id="voice-pause">Pause</button><button id="voice-reset">Code neu starten</button>
+    <div class="voice-feedback"><p class="note" id="voice-note" role="status"></p><button id="voice-hint">Tipp von Piko</button></div></div>
+    <pre id="voice-help" aria-live="polite"></pre>
+    <div class="editor-frame"><div class="editor"><div id="voice-lines" class="numbers" aria-hidden="true"></div>
+    <textarea id="voice-code" wrap="off" placeholder="Schreibe hier deinen Code …" maxlength="4096" aria-label="Python-Programm für Piko" aria-description="Tab rückt ein. Mit Umschalt und Tab oder Escape verlässt du den Editor." spellcheck="false"></textarea></div>
+    <button id="voice-editor-resize" type="button" aria-controls="voice-code" aria-label="Editorhöhe anpassen" title="Höhe ändern · Ziehen oder Pfeiltasten · Doppelklick für Standardhöhe"></button></div>
+
+  </section>
+  <section class="card"><h2>Struktogramm</h2>
+    <div class="row"><select id="voice-kind" aria-label="Baustein"><option value="set">Zuweisung</option><option value="input">Eingabe</option><option value="output">Ausgabe</option></select>
+    <button id="voice-add">Hinzufügen</button></div>
+    <div id="voice-plan"></div>
+    <div class="row"><button id="voice-play">Plan starten</button><button id="voice-next">Planschritt</button><button id="voice-compare">Vergleichen</button></div>
+  </section>
+</div>
+<div class="lab" id="lab"><section class="card"><h2>Python-Editor</h2>
+<details hidden id="turn-lab">
+<summary>Bonus · Eigene Funktionen</summary>
+<details id="turn-task" open>
+<summary>1 · Piko lernt die Rechtsdrehung</summary>
+<p>Schreibe eine Funktion namens <code>drehe_rechts()</code>. Sie soll Piko auf der Stelle um eine Vierteldrehung nach rechts drehen. Von Pikos Befehlen steht dir nur <code>drehe_links()</code> zur Verfügung. Eine Schleife spart Zeilen.</p>
+<p>Rücke den Funktionskörper um vier Leerzeichen ein.</p>
+<p>Was passiert bei zwei Rechtsdrehungen? Schreibe zwei Aufrufe unter die Definition, jeden in eine eigene Zeile ohne Einrückung.</p>
+<p id="turn-basics" class="note basics" hidden></p>
+<label for="turn-code">Dein Bonusprogramm</label>
+<textarea id="turn-code" rows="7" spellcheck="false" wrap="off"></textarea>
+<div class="row"><button id="turn-step">Code: Einzelschritt</button><button id="turn-test" type="button" class="primary">Vier Richtungen prüfen</button></div>
+<div class="row"><label for="turn-start">Startblick</label><select id="turn-start"><option value="0">Nord</option><option value="1" selected>Ost</option><option value="2">Süd</option><option value="3">West</option></select><button id="turn-reset">Neu starten</button></div>
+<details id="turn-predict">
+<summary>Blickrichtung vorhersagen</summary>
+<p>Stell dir eine richtige Rechtsdrehung vor. Wo schaut Piko nach der Definition und nach zwei Aufrufen hin?</p>
+<form id="turn-prediction">
+<div class="turn-guesses">
+<label>Nur definiert <select id="turn-guess-def" required></select></label>
+<label>Aufruf 1 beendet <select id="turn-guess-first" required></select></label>
+<label>Aufruf 2 beendet <select id="turn-guess-second" required></select></label>
+</div>
+<button type="submit">Vorhersage prüfen</button>
+</form>
+<p id="turn-prediction-feedback" role="status" hidden></p>
+</details>
+<div class="turn-stage"><img id="turn-piko" alt="" width="62" height="62"><div><strong id="turn-facing"></strong><p id="turn-trace" role="status"></p></div></div>
+<p id="turn-history" class="note" hidden></p>
+<p id="turn-result" role="status">Die Definition allein bewegt Piko noch nicht.</p>
+</details>
+<details id="message-lab">
+<summary>2 · Eine Funktion gibt Text aus</summary>
+<p>Was erscheint, wenn du <code>melde()</code> nur definierst? Probiere es aus. Rufe die Funktion danach zweimal auf, damit dieselbe Meldung zweimal erscheint. Ändere gern den Text.</p>
+<p id="message-basics" class="note basics" hidden></p>
+<label for="message-code">Python-Code für die Meldung</label>
+<textarea id="message-code" rows="5" spellcheck="false" wrap="off" maxlength="4096"></textarea>
+<div class="row"><button id="message-step" type="button">Einzelschritt</button><button id="message-check" type="button" class="primary">Prüfen</button><button id="message-reset" type="button">Neu starten</button></div>
+<p id="message-trace" role="status"></p>
+<p id="message-value" class="note"></p>
+<strong>Ausgabe</strong><pre id="message-output" aria-label="Ausgabe der Meldung"></pre>
+</details>
+<details id="return-lab">
+<summary>3 · Mit einem Rückgabewert rechnen</summary>
+<p>Piko zählt 5 und 3 Bambusbündel. Danach kommen 2 dazu. Die Vorlage zeigt zwar die 8 an, aber beim Weiterrechnen gibt es einen Fehler. Finde im Einzelschritt heraus, was in <code>vorrat</code> landet. Repariere die Funktion mit <code>return</code>.</p>
+<p id="return-basics" class="note basics" hidden></p>
+<label for="return-code">Python-Code für den Vorrat</label>
+<textarea id="return-code" rows="5" spellcheck="false" wrap="off" maxlength="4096"></textarea>
+<div class="row"><button id="return-step" type="button">Einzelschritt</button><button id="return-check" type="button" class="primary">Prüfen</button><button id="return-reset" type="button">Neu starten</button></div>
+<p id="return-trace" role="status"></p>
+<p id="return-value" class="note"></p>
+<strong>Ausgabe</strong><pre id="return-output" aria-label="Ausgabe der Vorratsrechnung"></pre>
+</details>
+<details id="bridge-lab">
+<summary>4 · Zwei Brücken, eine Funktion</summary>
+<img class="bridge-scene" src="ressources/graphics/spiel/welt/brueckenbau.png" alt="" width="960" height="320" onerror="this.hidden=true">
+<p>Für jede Brücke verbaut Piko drei Bretter. Er startet einmal mit 8 und einmal mit 12 Brettern. Wie viele bleiben jeweils übrig? Vergleiche deine Vermutung mit der Ausgabe.</p>
+<p>Der <strong>Parameter</strong> <code>bretter</code> bekommt bei jedem Aufruf einen neuen Wert. Die Zahl in <code>rest(8)</code> heißt <strong>Argument</strong>. Ändere die Rechnung hinter <code>return</code>, damit sie für beide Vorräte passt. Eigene Variablen sind erlaubt.</p>
+<p class="note">Den Plan dazu findest du im Struktogramm. Vergleiche die Ausgaben beider Lösungen.</p>
+<p id="bridge-basics" class="note basics" hidden></p>
+<label for="bridge-code">Python-Code für den Brückenbau</label>
+<textarea id="bridge-code" rows="5" spellcheck="false" wrap="off" maxlength="4096"></textarea>
+<div class="row"><button id="bridge-step" type="button">Einzelschritt</button><button id="bridge-check" type="button" class="primary">Prüfen</button><button id="bridge-reset" type="button">Neu starten</button></div>
+<p id="bridge-trace" role="status"></p>
+<p id="bridge-value" class="note"></p>
+<strong>Ausgabe</strong><pre id="bridge-output" aria-label="Übrige Bretter"></pre>
+</details>
+</details>
+<details id="course">
+  <summary>PythonLab · 5 Übungen mit Piko</summary>
+  <div class="lesson">
+    <label for="topic">Übung wählen</label>
+    <select id="topic">
+      <option value="0">01 · Sequenz und Ausgabe</option>
+      <option value="1">02 · Entscheidungen</option>
+      <option value="2">03 · for-Schleifen</option>
+      <option value="3">04 · while-Schleifen</option>
+      <option value="4">05 · Fehler finden</option>
+    </select>
+    <p id="goal"></p>
+    <pre id="example"></pre>
+    <label for="answer" id="question"></label>
+    <div class="row"><select id="answer"></select><button id="quiz">Antwort prüfen</button></div>
+    <p role="status" id="hint"></p>
+    <strong>Dein Auftrag</strong>
+    <p id="exercise"></p>
+    <p class="note">Schreibe im Python-Editor unten. „Lösung prüfen“ testet deinen Code in einer eigenen Welt. Dein Spielfeld bleibt erhalten.</p>
+    <div class="row"><button id="verify" class="primary">Lösung prüfen</button><button id="next-topic" hidden>Weiter</button></div>
+    <p role="status" id="feedback"></p>
+  </div>
+</details><details id="challenge"><summary>Mini-Aufgabe · Der Weg zum Bambus</summary>
+<p>In der Startwelt sieht Piko nach rechts. Laufe ein Feld. Prüfe dann mit <code>ist_bambus_hier()</code>, ob dort Bambus liegt. Wenn ja, nimm ihn auf. Sonst drehe dich nach links.</p>
+<p>Plane zuerst beide Wege rechts im Struktogramm. Was erwartest du im Rucksack? Teste deinen Code im Einzelschritt. Klicke dann auf „Zurücksetzen“, entferne den Bambus vor Piko mit dem Radierer und teste denselben Code erneut.</p>
+<p><strong>Zusatz:</strong> Sammle auf dem ganzen Weg Bambus, solange <code>weg_frei()</code> wahr ist. Was passiert, wenn du einen Baum in den Weg stellst?</p></details><div class="row playback" role="group" aria-label="Programmsteuerung">
+<button type="button" id="run" class="primary" title="Start" aria-label="Start"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4.8a1 1 0 0 1 1.53-.85l11.5 7.2a1 1 0 0 1 0 1.7l-11.5 7.2A1 1 0 0 1 6 19.2Z"/></svg>Start</button>
+<button type="button" id="step" title="Einzelschritt" aria-label="Einzelschritt"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5a1 1 0 0 1 1.57-.82l10 7a1 1 0 0 1 0 1.64l-10 7A1 1 0 0 1 4 19Z"/><rect x="17.5" y="4" width="2.5" height="16" rx="1.25" fill="currentColor"/></svg>Schritt</button>
+<button type="button" id="pause" title="Pause" aria-label="Pause"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5.5" y="4" width="4.5" height="16" rx="1.5"/><rect x="14" y="4" width="4.5" height="16" rx="1.5"/></g></svg>Pause</button>
+<button type="button" id="reset" title="Code neu starten" aria-label="Code neu starten"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .8 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Code neu starten</button>
+<p id="trace" class="note" aria-live="polite">Bereit</p></div><div class="editor-frame"><div class="editor"><div id="lines" class="numbers" aria-hidden="true"></div><textarea id="code" placeholder="Schreibe hier deinen Code …" aria-label="Python-Code" aria-description="Tab rückt ein. Mit Umschalt und Tab oder Escape verlässt du den Editor." spellcheck="false" wrap="off">laufe()
+nehme_bambus()
+drehe_rechts()
+for i in range(2):
+    laufe()</textarea></div><button id="editor-resize" type="button" aria-controls="code" aria-label="Editorhöhe anpassen" title="Höhe ändern · Ziehen oder Pfeiltasten · Doppelklick für Standardhöhe"></button></div><div id="console" hidden><strong>Ausgabe</strong><pre id="output" aria-live="polite"></pre></div><details><summary>Befehle und Sensoren</summary><p class="note" id="commands"></p><section id="walk-help" hidden aria-label="Erklärung zu laufe()">
+<strong id="command-title"></strong>
+<p id="command-meaning"></p>
+<pre id="command-example"></pre>
+<p id="command-question"></p>
+<div id="command-choices" role="group" aria-labelledby="command-question"></div>
+<p id="command-result" role="status"></p>
+<p id="command-basics" class="note basics" hidden></p>
+</section><div id="advanced"><p><code>print("Hallo Piko")</code> gibt Text aus. Zahlen und einfache Summen gehen auch, etwa <code>print(2 + 3)</code>.</p><p class="note">Sensoren liefern True oder False. Links und rechts gelten aus Pikos Sicht. weg_frei() prüft, ob Piko einen Schritt machen kann – auch mit einem verschiebbaren Ball.</p><div id="sense"></div><pre>while weg_frei():
+    laufe()
+    if ist_bambus_hier():
+        nehme_bambus()</pre></div></details></section>
+<section class="card"><h2>Struktogramm</h2>
+<section id="turn-panel" hidden aria-label="Funktionsplan">
+<div id="turn-plan">
+<h3>1 · Plan zur Rechtsdrehung</h3>
+<p>Plane unabhängig vom Code. Teste zuerst ohne Aufruf. Was ändert sich, wenn du ihn aktivierst?</p>
+<div class="row"><button id="turn-left">+ Linksdrehung</button><button id="turn-loop">+ Wiederholung</button></div>
+<div class="turn-box"><strong id="turn-def">Funktion · drehe_rechts()</strong><div id="turn-body"></div></div>
+<h4>Hauptprogramm</h4>
+<label><input type="checkbox" id="turn-call"> Funktion aufrufen</label>
+<label id="turn-count-label" hidden>Anzahl der Aufrufe <select id="turn-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<div id="turn-invoke" hidden></div>
+<div class="row"><button id="turn-plan-step">Plan: Einzelschritt</button><button id="turn-plan-reset">Neu starten</button><button id="turn-plan-test" class="primary">Plan prüfen</button></div>
+<p id="turn-plan-status" role="status"></p>
+</div>
+<p id="plan-free" hidden>Zu dieser Aufgabe gibt es nur Python. Zeichne den Ablauf gern auf Papier: Definition, Aufruf, Rücksprung.</p>
+<div id="timber" hidden>
+<h3>4 · Plan zu den zwei Brücken</h3>
+<p>Piko verbaut pro Brücke drei Bretter. Plane unabhängig vom Code: Was muss sich beim zweiten Aufruf ändern? Verfolge den Weg vom Aufruf über die Rückgabe zur Ausgabe.</p>
+<div class="turn-box">
+<strong id="timber-def">Funktion · rest(bretter)</strong>
+<div id="timber-body">Rückgabe:
+<select id="timber-left" aria-label="Ausgangswert"><option>8</option><option>bretter</option><option>12</option></select>
+<select id="timber-sign" aria-label="Rechenzeichen"><option value="-">−</option><option>+</option></select>
+<select id="timber-cost" aria-label="Verbaute Bretter"><option>2</option><option>3</option><option>4</option></select>
+</div></div>
+<h4>Hauptprogramm</h4>
+<div class="turn-box">
+<div id="timber-call1" class="timber-call">Aufruf 1 · rest(<select id="timber-first" aria-label="Bretter beim ersten Aufruf"><option>3</option><option>8</option><option>12</option><option>20</option></select>)</div>
+<div id="timber-out1">Ausgabe: Rückgabewert 1</div>
+<div id="timber-call2" class="timber-call">Aufruf 2 · rest(<select id="timber-second" aria-label="Bretter beim zweiten Aufruf"><option>3</option><option>8</option><option>12</option><option>20</option></select>)</div>
+<div id="timber-out2">Ausgabe: Rückgabewert 2</div>
+</div>
+<div class="row"><button id="timber-step" type="button">Einzelschritt</button><button id="timber-check" type="button" class="primary">Plan prüfen</button><button id="timber-reset" type="button">Neu starten</button></div>
+<p id="timber-trace" role="status"></p>
+<p id="timber-value" class="note"></p>
+<strong>Ausgabe</strong><pre id="timber-output" aria-label="Ausgabe des Brückenplans"></pre>
+</div>
+</section><div class="row"><select id="actions" aria-label="Neuer Baustein"></select><button id="add" title="Sequenzschritt einfügen" aria-label="Sequenzschritt einfügen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 20H2V3H20V12M2 9H20M2 14H13M18 14V22M14 18H22"/></svg>Einfügen</button><button id="step-plan" type="button" title="Plan: Einzelschritt" aria-label="Plan: Einzelschritt"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4v16l11-8zM18 4h2v16h-2z"/></svg>Schritt</button><button id="loop">+ for</button><button id="branch">+ if / else</button><button id="while">+ while</button></div><div id="diagram" class="diagram"></div><p class="note" id="plan-note">Wähle einen Block zum Bearbeiten. Python und Plan bleiben unabhängig.</p><div class="row"><button id="check-plan" type="button">Plan prüfen</button><button type="button" id="run-plan">▶ Plan starten</button><span id="preview" class="note" role="status"></span></div></section></div></div></section></main>
+
+<dialog id="share-dialog" class="save-dialog" aria-labelledby="share-title">
+<button id="share-close" type="button" aria-label="Schließen">×</button>
+<h2 id="share-title">Spielstand per E-Mail</h2>
+<p id="share-profile"></p>
+<button id="share-draft" class="primary" type="button" autofocus>E-Mail vorbereiten</button>
+<p id="share-status" role="status"></p>
+<details id="share-options"><summary>Weitere Optionen</summary>
+<div class="row"><button id="share-send">App auswählen</button><button id="share-download">Spielstand herunterladen</button></div>
+</details>
+</dialog>
+<dialog id="pantry" aria-labelledby="pantry-title">
+<button id="pantry-close" type="button" class="dismiss" aria-label="Vorratskammer schließen">×</button>
+<div class="pantry-heading">
+<h2 id="pantry-title">Vorratskammer</h2>
+<select id="pantry-task" aria-label="Aufgabe in der Vorratskammer">
+  <option value="stock">1 · Wie viel bleibt?</option>
+  <option value="delivery">2 · Reicht der Vorrat?</option>
+  <option value="route">3 · Darf Piko liefern?</option>
+  <option value="paths">4 · Zwei Wege zum Ziel</option>
+  <option value="crossing">5 · Brücke frei?</option>
+  <option value="night">6 · Nachtlieferung</option>
+</select>
+</div>
+<p id="pantry-stock-task">Piko hat 8 Bambusbündel. Lies die abgegebene Menge mit int(input()) ein. Berechne den Rest und gib ihn aus.</p>
+<p id="pantry-delivery-task" hidden>Piko hat 8 Bambusbündel. Prüfe mit if und else, ob der Vorrat für die Bestellung reicht. Gib „Ja“ oder „Nein“ aus.</p>
+<p id="pantry-route-task" hidden>Piko hat <strong>8 Bambusbündel</strong>. Er darf nur liefern, wenn der Vorrat reicht <strong>und</strong> der Weg frei ist. Korrigiere die Verknüpfung.</p>
+<div id="pantry-paths" hidden>
+  <p>Piko kommt ans Ziel, wenn <strong>mindestens ein Weg</strong> frei ist. Schalte die Wege per Klick um und korrigiere die Verknüpfung.</p>
+  <div class="path-switches">
+    <button id="pantry-bridge" type="button"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M2 19h36M7 25V5m26 20V5M2 13l5-6q13 16 26 0l5 6M13 13v6m7-4v4m7-6v6M3 28q4-3 8 0t8 0 8 0 8 0"/></svg><span>Brücke <strong></strong></span></button>
+    <button id="pantry-trail" type="button"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M3 29c0-12 28-8 17-17q-4-4 3-9m4 0c-9 7 20 12 0 19q-9 3-8 7M8 3l-6 12h12ZM8 15v4M33 8l-5 10h10ZM33 18v4"/></svg><span>Pfad <strong></strong></span></button>
+  </div>
+</div>
+<div id="pantry-crossing" hidden>
+  <p id="pantry-crossing-task">Piko darf nur über die <strong>freie Brücke</strong>. Der Sensor <code>bruecke_gesperrt()</code> meldet eine Sperre. Kehre seine Aussage mit <code>not</code> um.</p>
+  <p id="pantry-night-task">Nachts braucht Piko eine <strong>freie Brücke und Licht</strong>. Schreibe die Bedingung mit <code>bruecke_gesperrt()</code> und <code>laterne_an()</code>.</p>
+  <div class="path-switches">
+    <button id="pantry-barrier" type="button" aria-label="Brücke gesperrt"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M5 14v15m32-15v15M1 29h8m24 0h8M2 5h38v10H2zM3 14l9-9m3 10L25 5m3 10L38 5"/></svg><span>Brücke <strong></strong></span></button>
+    <button id="pantry-lamp" type="button" aria-label="Laterne an"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M18 7V5a3 3 0 0 1 6 0v2M12 9h18l-2 17H14zM10 9l8-3h6l8 3M12 29h18M4 17h4m26 0h4M5 9l3 2m26 0 3-2"/><path d="M21 13q6 9 0 10-6-1 0-10Z" fill="currentColor"/></svg><span>Laterne <strong></strong></span></button>
+  </div>
+</div>
+<div class="pantry-stock" id="pantry-stock">
+  <label><span id="pantry-label">Abgeben</span> <input id="pantry-input" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+  <label id="pantry-road" hidden>Weg <select id="pantry-free"><option value="blocked">gesperrt</option><option value="free">frei</option></select></label>
+  <div id="pantry-bundles"><div class="effect" role="status" id="pantry-scene" hidden></div></div>
+</div>
+<div class="pantry-modes" role="group" aria-label="Lösungsweg">
+<button type="button" id="pantry-python" aria-pressed="true" aria-controls="pantry-code">Python</button>
+<button type="button" id="pantry-blocks" aria-pressed="false" aria-controls="pantry-plan">Struktogramm</button>
+<button type="button" id="pantry-compare" aria-expanded="false" aria-controls="pantry-diff">Vergleichen</button>
+</div>
+<div id="pantry-diff" hidden>
+  <div id="pantry-summary" role="status"></div>
+  <details id="pantry-why" hidden>
+    <summary>Schritte bis zur Ausgabe</summary>
+    <div class="pantry-pair">
+      <div><strong>Python</strong><ol id="pantry-python-steps"></ol></div>
+      <div><strong>Struktogramm</strong><ol id="pantry-plan-steps"></ol></div>
+    </div>
+    <button type="button" id="pantry-jump">Beide Ausgaben ansteuern</button>
+    <p>Der Fall wird übernommen. Gehe mit „Schritt zurück“ in jeder Ansicht der Ursache nach.</p>
+  </details>
+  <button type="button" id="pantry-replay">Fall übernehmen</button>
+</div>
+<textarea id="pantry-code" placeholder="Schreibe hier deinen Code …" rows="5" spellcheck="false" wrap="off" aria-label="Python in der Vorratskammer" maxlength="4096"></textarea>
+<div id="pantry-plan" hidden>
+  <div id="pantry-fork" hidden>
+    <div data-line="1">vorrat ← 8</div>
+    <div data-line="2">Eingabe: menge</div>
+    <button id="pantry-add-decision" type="button" hidden>+ Entscheidung</button>
+    <div data-line="3" class="delivery-condition">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L50 100L100 0" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg>
+      <span id="pantry-negative" hidden><select id="pantry-negate" aria-label="Aussage der Brücke"><option value="plain">Brücke gesperrt</option><option value="inverse">nicht gesperrt</option></select></span><span id="pantry-comparison">vorrat <select id="pantry-op" aria-label="Vergleich"><option value="" disabled>–</option><option>&gt;</option><option>&lt;</option><option>==</option><option>&gt;=</option><option>&lt;=</option><option>!=</option></select> menge</span><span id="pantry-first" hidden>Brücke frei</span><span id="pantry-link" hidden><select id="pantry-join" aria-label="Verknüpfung"><option>or</option><option>and</option></select> <span id="pantry-second">Weg frei</span></span>?
+      <b>Ja</b><b>Nein</b>
+    </div>
+    <div class="delivery-branches">
+      <label data-line="4">Ausgabe: <select id="pantry-yes" aria-label="Ausgabe im Ja-Zweig"><option value="" disabled>–</option><option>Ja</option><option>Nein</option></select></label>
+      <label data-line="6">Ausgabe: <select id="pantry-no" aria-label="Ausgabe im Nein-Zweig"><option value="" disabled>–</option><option>Nein</option><option>Ja</option></select></label>
+    </div>
+  </div>
+  <div id="pantry-rows"></div>
+  <button type="button" id="pantry-add">+ Baustein</button>
+</div>
+<div class="row pantry-actions">
+  <button id="pantry-check" type="button" class="primary">▶ Prüfen</button>
+  <button id="pantry-back" type="button" disabled>Schritt zurück</button>
+  <button id="pantry-step" type="button">Einzelschritt</button>
+  <button id="pantry-reset" type="button" aria-label="Lauf zurücksetzen" title="Lauf zurücksetzen">Neu starten</button>
+</div>
+<div id="pantry-feedback" aria-live="polite">
+  <div id="pantry-values"></div>
+  <div id="pantry-note"></div>
+  <div id="pantry-predict" role="group" aria-labelledby="pantry-question" hidden>
+    <span id="pantry-question"></span>
+    <div><button id="pantry-true" type="button">True</button><button id="pantry-false" type="button">False</button></div>
+  </div>
+  <button type="button" id="pantry-example" hidden>Fall ausprobieren</button>
+  <button type="button" id="pantry-next" hidden>Nächste Aufgabe →</button>
+</div>
+<details id="pantry-help"><summary>Wie geht das?</summary>
+<details id="pantry-debug"><summary>Finde den Fehler · freiwillig</summary>
+<p>Teste die Vorlage hier. Dein eigener Code bleibt erhalten.</p>
+<textarea id="pantry-bug" rows="6" aria-label="Fehlerhafte Vorlage" spellcheck="false" maxlength="4096"></textarea>
+<button id="pantry-debug-check">Vorlage prüfen</button><p role="status" id="pantry-debug-note"></p></details>
+<div id="pantry-tips"><button id="pantry-tip">Tipp 1 von 3</button><pre id="pantry-hint" aria-live="polite"></pre></div>
+<p id="pantry-basics" class="note basics" hidden></p>
+<p id="pantry-decision-help" hidden>Bei <code>if</code> entscheidet ein Vergleich, welcher Zweig läuft. Ist er wahr, läuft der Ja-Zweig, sonst der Nein-Zweig (<code>else</code>). Die Ausgabe in jedem Zweig kannst du selbst wählen. <code>&gt;</code> bedeutet „größer“, <code>&gt;=</code> „größer oder gleich“. Python und Plan werden getrennt geprüft.</p>
+<p id="pantry-route-help" hidden>Der Sensor <code>weg_frei()</code> liest hier die Auswahl „Weg“. Bei <code>and</code> müssen beide Bedingungen wahr sein, bei <code>or</code> reicht eine. Steht das Ergebnis schon nach dem ersten Test fest, überspringt Python den zweiten. Probiere 8 und 9 jeweils mit freiem und gesperrtem Weg.</p>
+<p id="pantry-paths-help" hidden><code>bruecke_frei()</code> und <code>pfad_frei()</code> prüfen die beiden Wege oben. Mit <code>and</code> müssen beide frei sein. Bei <code>or</code> genügt einer. Sind beide frei, geht es ebenfalls. Prüfst du bei <code>or</code> zuerst die freie Brücke, warum kann Python den Pfad überspringen?</p>
+<div id="pantry-crossing-help" hidden>
+  <p><code>True</code> bedeutet wahr, <code>False</code> falsch. Der Sensor beantwortet die Frage „Ist die Brücke gesperrt?“. Er verändert die Brücke nicht.</p>
+  <p><code>not</code> kehrt den Wahrheitswert um. Beispiel: Wenn es nicht regnet, liefert <code>regnet()</code> den Wert <code>False</code> und <code>not regnet()</code> den Wert <code>True</code>.</p>
+  <p id="pantry-night-tip">Ersetze nur die drei Punkte. Formuliere zuerst, wann Piko die Brücke nutzen kann. Überlege dann: Müssen beide Voraussetzungen gelten oder genügt eine?</p>
+</div>
+<div id="pantry-branch-quiz" hidden>
+  <strong>Passt noch ein Bündel in Pikos Korb?</strong>
+  <p>Der Code prüft zuerst, ob der Korb schon voll ist. Was passiert dann?</p>
+  <pre><code id="pantry-basket-code"></code></pre>
+  <label>Bedingung <select id="pantry-truth"><option value="">Wählen …</option><option>True</option><option>False</option></select></label>
+  <label>Zweig <select id="pantry-arm"><option value="">Wählen …</option><option value="if">Ja (if)</option><option value="else">Nein (else)</option></select></label>
+  <label>Ausgabe: <select id="pantry-word"><option value="">Wählen …</option><option>Ja</option><option>Nein</option></select></label>
+  <div class="row"><button id="pantry-basket-check" type="button">Vorhersage prüfen</button>
+  <button id="pantry-basket-next" type="button" hidden></button></div>
+  <p id="pantry-basket-note" role="status"></p>
+</div>
+<div id="pantry-sequence-help">
+<p>Eine Variable gibt einem Wert einen Namen. <code>vorrat = 8</code> speichert die Zahl 8. Im Plan steht dafür <strong>vorrat ← 8</strong>.</p>
+<div id="pantry-read" role="group" aria-labelledby="pantry-read-title">
+<strong id="pantry-read-title">Kurzcheck · Vom Text zur Zahl</strong>
+<p><code>menge = int(input())</code></p>
+<div role="status" aria-atomic="true">
+<p id="pantry-read-note"></p>
+<p id="pantry-read-question"></p>
+</div>
+<div class="row"><button type="button" id="pantry-read-a"></button><button type="button" id="pantry-read-b"></button></div>
+</div>
+<p><code>print(rest)</code> gibt den Wert von <strong>rest</strong> aus.</p>
+<p>Teste zuerst 3, dann 0 und 8. Welche Rechenart passt zum Abgeben? Im Plan rechnest du mit Namen, ganzen Zahlen, + und −. In Python sind auch andere Wege erlaubt. Python und Plan bleiben unabhängig.</p>
+</div>
+</details>
+</dialog>
+<dialog id="writing" aria-labelledby="writing-title">
+<button id="writing-close" type="button" class="dismiss" aria-label="Schreibwerkstatt schließen">×</button>
+<div class="pantry-heading">
+<h2 id="writing-title">Schreibwerkstatt</h2>
+<select id="writing-task" aria-label="Aufgabe in der Schreibwerkstatt"></select>
+</div>
+<p id="writing-story"></p>
+<table><thead><tr><th id="writing-head" scope="col">Eingabe</th><th id="writing-result" scope="col">Ausgabe</th></tr></thead><tbody id="writing-examples"></tbody></table>
+<details id="writing-think">
+<summary>Erst im Kopf lösen</summary>
+<p id="writing-prompt"></p>
+<label for="writing-guess" id="writing-ask"></label>
+<textarea id="writing-guess" rows="2" maxlength="160" spellcheck="false" autocomplete="off"></textarea>
+<button id="writing-predict" type="button">Vorhersage prüfen</button>
+<p id="writing-reason" role="status"></p>
+<button id="writing-try" type="button" hidden>Für Einzelschritt übernehmen</button>
+</details>
+<textarea id="writing-code" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="# Hier entsteht dein Programm" aria-label="Eigenes Programm in Python" maxlength="4096"></textarea>
+<div class="row pantry-actions">
+  <button id="writing-check" type="button" class="primary">▶ Prüfen</button>
+  <button id="writing-back" type="button" disabled>Schritt zurück</button>
+  <button id="writing-step" type="button">Einzelschritt</button>
+  <button id="writing-reset" type="button" aria-label="Lauf zurücksetzen" title="Lauf zurücksetzen">Neu starten</button>
+  <label for="writing-input"><span id="writing-label">Eingaben</span> <input id="writing-input" maxlength="80" autocomplete="off" title="Für den Einzelschritt. Mehrere Zahlen mit Komma trennen."></label>
+</div>
+<div id="writing-feedback" aria-live="polite">
+  <div id="writing-expected" hidden></div>
+  <div id="writing-values"></div>
+  <pre id="writing-output" aria-label="Ausgabe" hidden></pre>
+  <div id="writing-note"></div>
+  <button type="button" id="writing-example" hidden>Fall ausprobieren</button>
+  <button type="button" id="writing-jump" hidden>Zur Abweichung</button>
+  <ul id="writing-cases"></ul>
+  <button type="button" id="writing-next" hidden>Nächste Aufgabe →</button>
+</div>
+<ol id="writing-tips"></ol>
+<button type="button" id="writing-tip">Tipp</button>
+<p id="writing-basics" class="note basics" hidden></p>
+<p id="writing-locked" class="note" hidden>Die Aufgaben mit Schleifen und Funktionen öffnen sich, wenn das Waldtor leuchtet.</p>
+</dialog>
+<dialog id="credits" aria-label="Über RedPanda">
+<button class="dismiss" aria-label="Schließen">×</button><img src="ressources/graphics/spiel/piko/piko.png" width="76" alt="Piko">
+<h2>RedPanda - Python spielerisch erlernen</h2>
+<a href="https://jakobsawazki.github.io/sawazki-electronics/" target="_blank" rel="noopener">Designed by Sawazki Electronics</a>
+<p class="release-current">Version 0.9.2</p>
+<details name="release-series"><summary>0.9.x</summary>
+<div class="release-notes"><p>0.9.2 · Eigene Rechenwege bei „Drei verschenkt“, mehr Platz am Kapitelende und ein Schreibhinweis in der Vorratskammer</p><p>0.9.1 · Bereit für die Klasse: gemeinsame Editoren, klarere Hinweise, mehr richtige Lösungswege und freiwillige Rückmeldung</p><p>0.9.0 · Selbst schreiben: Sprechquests, Welt und Code nebeneinander, Struktogramme und sichtbare Programmfolgen</p></div></details>
+<details name="release-series"><summary>0.8.x</summary>
+<div class="release-notes"><p>0.8.22 · Vier Sprechquests und eigene Programme in der Kammer</p>
+<p>0.8.21 · Lokale Sicherung schützen und Ausgaben fair prüfen</p>
+<p>0.8.20 · Vor dem Laden die gespeicherten Schritte erkennen</p>
+<p>0.8.19 · In der Schreibwerkstatt beim letzten Einzelschritt weiterarbeiten</p>
+<p>0.8.18 · In der Vorratskammer beim letzten Einzelschritt weitermachen</p>
+<p>0.8.17 · Vorratskammer: Beim Einzelschritt die neuen Werte im Blick behalten</p>
+<p>0.8.16 · Vom Testweg zur letzten Bedingung und zum eigenen Befehl springen</p>
+<p>0.8.15 · Am Waldtor jeden geprüften Weg vorwärts und rückwärts verfolgen</p>
+<p>0.8.14 · Nach dem Laden mit Pikos Hinweis oder den Waldtor-Tests weiterarbeiten</p>
+<p>0.8.13 · Größere Tippflächen und eine eindeutige blaue Markierung für Pikos Hinweise</p>
+<p>0.8.12 · Von Pikos Hinweis direkt zum Befehl im Code oder Struktogramm springen</p>
+<p>0.8.11 · Hinweise zur Codezeile oder zum Planschritt bei Hindernissen und an der Matte</p>
+<p>0.8.10 · Pikos Korb: Bedingung, Zweig und Ausgabe unterscheiden</p>
+<p>0.8.9 · In der Vorratskammer beide Abläufe bis zur Ausgabe verfolgen</p>
+<p>0.8.8 · Python und Struktogramm in der Vorratskammer vergleichen</p>
+<p>0.8.7 · In der Vorratskammer mit Python und Struktogramm einen Schritt zurückgehen</p>
+<p>0.8.6 · In der Schreibwerkstatt zur Abweichung springen und zurückgehen</p>
+<p>0.8.5 · Genauere Hinweise zu Zahlen in Ausgaben und Rückgabewerten</p>
+<p>0.8.4 · Schreibwerkstatt: erst vorhersagen, dann im eigenen Programm ausprobieren</p>
+<p>0.8.3 · Kurzcheck in der Vorratskammer: Wie wird aus Text eine Zahl?</p>
+<p>0.8.2 · Beim Waldpicknick wählst du selbst eine Schleife. Ein Programm für zwei Wege bringt 15 Bonus-XP.</p>
+<p>0.8.1 · Sammle Kakis mit for und Bambus mit while. Beobachte deinen Rucksack und verdiene bis zu 20 Bonus-XP.</p>
+<p>0.8.0 · Drei freiwillige Waldschätze mit eigenen Karten für Python und Struktogramm. Sammle bis zu 30 Bonus-XP.</p></div></details>
+<details name="release-series"><summary>0.7.x</summary>
+<div class="release-notes"><p>0.7.26 · Python und Struktogramm haben getrennte Einzelschritte. Ein pausierter Plan bleibt beim Schreiben von Code erhalten.</p>
+<p>0.7.25 · „Zwei Wege zum Ziel“ fragt nach deinen Wegen und lässt dich Gegenbeispiele ausprobieren.</p>
+<p>0.7.24 · Neue Bilder für Vorratskammer, Waldtor und Brückenbau. Erste Rechenaufgabe mit Beispiel</p>
+<p>0.7.23 · print(f"…") mit eingesetzten Werten, klarere Hinweise zu Kommazahlen und Anführungszeichen</p>
+<p>0.7.22 · Klarere Hinweise, richtiger Weg zum Waldtor, durchgängig mit der Tastatur spielbar</p>
+<p>0.7.21 · Spielwelt: Variablen, Rechnungen und mehr eigene Lösungswege in den Quests</p>
+<p>0.7.20 · Schreibwerkstatt: fünf eigene Programme mit leerem Editor</p>
+<p>0.7.19 · Die Vorratskammer steht als Hütte im Bambusdorf. Mehr eigene Lösungswege in allen sechs Aufgaben</p>
+<p>0.7.18 · Vorratskammer: mehr eigene Lösungswege bei den beiden Quests</p>
+<p>0.7.17 · Rechtsdrehung und Meldung: mehr eigene Lösungswege. Links zu den Grundlagen im PythonLab</p>
+<p>0.7.16 · Rückgabeaufgabe: mehr eigene Lösungswege und genauere Fehlermeldungen</p>
+<p>0.7.15 · Quests bauen aufeinander auf. Überspringen nur im Entwicklermodus.</p>
+<p>0.7.14 · Brückenaufgabe: mehr eigene Lösungswege und genauere Fehlermeldungen</p>
+<p>0.7.13 · Zwei neue Quests in der Vorratskammer: Variablen und Entscheidungen</p>
+<p>0.7.12 · Funktionsaufgaben einzeln öffnen, mit passendem Plan daneben</p>
+<p>0.7.11 · Gelöste Übungen stehen im Lernnachweis</p>
+<p>0.7.10 · Zwei Funktionsaufrufe im Struktogramm verfolgen, automatische Einrückung in allen Übungen</p>
+<p>0.7.9 · Zwei Brücken mit einem Funktionsparameter bauen</p>
+<p>0.7.8 · Mit return einen Wert zurückgeben und weiterrechnen</p>
+<p>0.7.7 · Transferaufgabe: Ausgabefunktion definieren und zweimal aufrufen</p>
+<p>0.7.6 · Blickrichtung im Funktionsbonus vorhersagen und Rücksprünge vergleichen</p>
+<p>0.7.5 · Schleifen am Waldtor vorhersagen und Testläufe vergleichen</p>
+<p>0.7.4 · Denkfragen zu Befehlen und gezielte Hinweise zu eigenen Versuchen</p>
+<p>0.7.3 · Verneinung mit not und Pikos Nachtlieferung</p>
+<p>0.7.2 · Zwei Wege zum Ziel mit or</p>
+<p>0.7.1 · Darf Piko liefern? Zwei Bedingungen mit and</p>
+<p>0.7.0 · Reicht der Vorrat? Entscheidungen mit if und else</p></div></details>
+<details name="release-series"><summary>0.6.x</summary>
+<div class="release-notes"><p>0.6.0 · Vorratskammer mit Eingabe, Variablen und Einzelschritt</p></div></details>
+<details name="release-series"><summary>0.5.x</summary>
+<div class="release-notes">
+<p>0.5.39 · Von vorne beginnen mit Umschalt + F5</p>
+<p>0.5.38 · Kürzeres Profilfenster</p>
+<p>0.5.37 · Erste Schritte mit Piko, Bambus und Schlafpause</p>
+<p>0.5.36 · Erste Erkundung, Schlafpause und Energiering</p>
+<p>0.5.35 · Spielstand nach dem Schließen im selben Browser wiederfinden</p>
+<p>0.5.34 · Goldener Ring für gelöste Quests pro Ort</p>
+<p>0.5.33 · Nach dem Neuladen im selben Tab weiterspielen</p>
+<p>0.5.32 · Piko bleibt bei den ersten Hinweisen groß</p>
+<p>0.5.31 · Editorhöhe am Seitenende genauer einstellen</p>
+<p>0.5.30 · Einzelschritt im Struktogramm und sichtbare Rückmeldung</p>
+<p>0.5.29 · Mehrere Funktionsaufrufe am Waldtor</p>
+<p>0.5.28 · Versionshinweise nach Reihen gruppiert</p>
+<p>0.5.27 · Einheitliches Bergsymbol in der Kopfzeile</p>
+<p>0.5.26 · Obere Leiste auch bei kleiner Weltansicht einzeilig</p>
+<p>0.5.25 · Drehbewegung, Pikos Hinweise und Hilfe zu laufe()</p>
+<p>0.5.24 · Spielstand einfacher per E-Mail mitnehmen</p>
+<p>0.5.23 · Vollbild für die gesamte Lernumgebung</p>
+<p>0.5.22 · Neues Bergsymbol für Pikos Welt</p>
+<p>0.5.21 · Helles Profilfenster in Glasoptik</p>
+<p>0.5.20 · Größere Weltansicht beim Start</p>
+<p>0.5.19 · Mit R auf der Stelle nach links drehen</p>
+<p>0.5.18 · Mehr Abstand zwischen Logo und Kapitel</p>
+<p>0.5.17 · Rucksackplätze sanft einblenden</p>
+<p>0.5.16 · Einheitliche Griffe für Welt und Editor</p>
+<p>0.5.15 · Funktionen planen und schrittweise ausführen</p>
+<p>0.5.14 · Bonus am Waldtor: die eigene Rechtsdrehung</p>
+<p>0.5.13 · Spielstand als Datei teilen</p>
+<p>0.5.12 · Höhe des Python-Editors anpassen</p>
+<p>0.5.11 · Piko ohne Richtungspfeil</p>
+<p>0.5.10 · Titel im Infofenster</p>
+<p>0.5.9 · Größere Begrüßung mit Piko</p>
+<p>0.5.8 · Goldene Schlafmatte mit Pfotenmotiv</p>
+<p>0.5.7 · Eigener Infotext für Tannen</p>
+<p>0.5.6 · Neue Wiesen mit Klee und Gänseblümchen</p>
+<p>0.5.5 · Rucksack ohne Verschieben der Ansicht</p>
+<p>0.5.4 · Piko läuft sichtbar von Feld zu Feld</p>
+<p>0.5.3 · Kapitel 2 mit Schleifen und Waldtor</p>
+<p>0.5.2 · Aufgaben wiederholen und Wege vergleichen</p>
+<p>0.5.1 · Bonus für einen zweiten Lösungsweg</p>
+<p>0.5 · Persönlicher Einstieg, erste Sequenzen und Reisen</p>
+</div></details>
+<details name="release-series"><summary>0.4.x</summary>
+<div class="release-notes">
+<p>0.4.15 · Übungsmodus und Queststart</p>
+<p>0.4.14 · Pikos neues Fell</p>
+<p>0.4.13 · Hinweise zu Objekten</p>
+<p>0.4.12 · Kompaktes Lernprofil</p>
+<p>0.4.11 · Standardansicht und Hinweise</p>
+<p>0.4.10 · Heller Python-Editor</p>
+<p>0.4.9 · Die Welt von Piko</p>
+<p>0.4.8 · Dateiaktionen</p>
+<p>0.4.7 · Zoom und Ausschnitt</p>
+<p>0.4.6 · Quadratische Felder und kompakter Rucksack</p>
+<p>0.4.5 · Profil, Erfahrungspunkte und Spielstände</p>
+<p>0.4.4 · Volle Breite und Standort</p>
+<p>0.4.3 · Gemeinsame Startseite</p>
+<p>0.4.2 · Bambuswald und Startsymbol</p>
+<p>0.4.1 · Einzelschritte fortsetzen</p>
+<p>0.4 · PythonLab, Profil, Spielstände und Pikos Blickrichtungen</p>
+</div></details>
+<details name="release-series"><summary>0.3.x</summary>
+<div class="release-notes">
+<p>0.3 · Entscheidungen und Glasdesign</p>
+</div></details>
+<details name="release-series"><summary>0.2.x</summary>
+<div class="release-notes">
+<p>0.2 · Welt, Editor und Struktogramm</p>
+</div></details>
+<button type="button" id="restart-game" aria-keyshortcuts="Shift+F5" title="Umschalt + F5">↺ Von vorne beginnen</button>
+<label class="dev-toggle"><input id="dev-mode" type="checkbox"> Entwicklermodus: Quests überspringen</label>
+<p class="note">Übersprungene Quests geben keine XP und sind im Lernnachweis markiert. Nach dem Neuladen ist der Modus wieder aus.</p>
+</dialog>
+<dialog id="restart-dialog" class="save-dialog" aria-labelledby="restart-title" aria-describedby="restart-info restart-files">
+<h2 id="restart-title">Von vorne beginnen?</h2>
+<p id="restart-info"></p>
+<p id="restart-files">Andere Profile und gespeicherte Dateien bleiben erhalten.</p>
+<div class="row"><button id="restart-cancel" type="button" autofocus>Abbrechen</button><button id="restart-confirm" type="button">Zurücksetzen</button></div>
+</dialog>
+<dialog id="appearance" aria-label="Darstellung"><button class="dismiss" aria-label="Schließen">×</button>
+<h2>Darstellung</h2><div class="row" id="sizes"></div><div class="row" id="colors"></div>
+<button id="defaults" title="Darstellung zurücksetzen" aria-label="Darstellung zurücksetzen">Neu starten</button></dialog>
+<dialog id="settings"><form method="dialog" class="setup"><h2>Weltgröße</h2><p>Beim Verkleinern bleiben Objekte erhalten. Passt etwas nicht mehr hinein, wird die Änderung abgelehnt.</p><label>Breite <input id="width" type="number" min="1" max="64" required></label> <label>Höhe <input id="height" type="number" min="1" max="64" required></label><div class="row"><button type="submit" class="primary">Anwenden</button><button type="button" id="closeOptions">Abbrechen</button></div></form></dialog>
+<dialog id="valley" aria-labelledby="valley-title" aria-describedby="valley-story">
+<img src="ressources/graphics/spiel/welt/bambuswald.png" alt="Morgensonne über einem nebligen Bergtal, umrahmt von Bambus und Farnen.">
+<button type="button" class="glass-view" id="close-valley" aria-label="Zurück zum Spiel" title="Zurück zum Spiel (Esc)" autofocus>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M6 18 18 6"/></svg>
+</button>
+<div class="valley-caption">
+<h2 id="valley-title">Die Welt von Piko</h2>
+<p id="valley-story">Wenn der Wind durch den Bambus streicht, flüstert der Wald. Piko spitzt die Ohren. Im Tal glänzt seine goldene Matte.</p>
+</div>
+</dialog>
+<dialog id="student-dialog" aria-labelledby="student-title">
+<form id="student-form" autocomplete="off">
+  <button id="cancel-student" type="button" aria-label="Schließen" title="Schließen"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  <div class="profile-heading"><img id="welcome-piko" src="ressources/graphics/spiel/piko/piko.png" alt=""><h2 id="student-title">Profil anlegen</h2></div>
+  <div id="student-overview">
+    <div class="student-id"><span id="initials" aria-hidden="true"></span><div><strong id="student-display"></strong><small id="group-display"></small></div></div>
+    <div class="meter"><div><span>Fortschritt</span><strong id="progress"></strong></div><progress id="task-meter" aria-label="Erledigte Aufgaben"></progress></div>
+  </div>
+  <div class="student-fields">
+    <div><label for="student-first">Vorname</label><div class="student-input"><input id="student-first" required maxlength="40" placeholder="Max"></div></div><div><label for="student-name">Account</label><div class="student-input"><input id="student-name" required placeholder="max.mus" spellcheck="false" autocapitalize="off"><button type="button" id="edit-name" title="Kürzel ändern" aria-label="Kürzel ändern"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1ZM14 6l4 4"/></svg></button></div></div>
+    <div><label for="student-class">Klasse</label><div class="student-input"><input id="student-class" required maxlength="32" placeholder="1BK1W1"><button type="button" id="edit-class" title="Klasse ändern" aria-label="Klasse ändern"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1ZM14 6l4 4"/></svg></button></div></div>
+  </div>
+  <small id="local-info" hidden></small>
+  <button id="resume-guest" type="button" hidden>Gastspiel fortsetzen</button>
+  <p id="student-error" role="alert"></p>
+  <button id="apply-student" type="submit"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg> OK</button>
+  <div id="level-card">
+    <div class="level-line"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.5L6 21.5l1-7-5-5 7-1Z"/></svg><strong id="profile-xp"></strong><span id="level"></span></div>
+    <progress id="level-meter" aria-label="Fortschritt im Level"></progress>
+    <small id="next-level"></small>
+  </div>
+  <details id="achievements"><summary><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 9l2 2 5-5M8 15h8"/></svg> Lernnachweis <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><ul id="awards"></ul><section id="exercises" aria-labelledby="exercise-count"><strong id="exercise-count"></strong><p class="note">Weitere Übungen aus Vorratskammer und Funktionsbonus. Freiwillig und ohne XP.</p><ul id="exercise-list"></ul></section></details>
+</form>
+</dialog>
+<dialog id="resume-dialog" class="save-dialog" aria-labelledby="resume-title">
+<h2 id="resume-title">Weiterspielen?</h2>
+<p id="resume-info"></p>
+<p id="resume-description"></p>
+<div class="row"><button id="resume-cancel">Abbrechen</button><button id="resume-current">Hier bleiben</button><button id="resume-yes" class="primary" autofocus>Weiter</button></div>
+</dialog>
+<dialog id="import-dialog" class="save-dialog" aria-labelledby="import-title">
+<h2 id="import-title">Spielstand laden?</h2>
+<p id="import-info"></p>
+<ul id="import-steps" aria-label="Gespeicherte Schritte" hidden></ul>
+<p>Damit ersetzt du deinen aktuellen Stand an allen Orten. Ungespeicherte Änderungen gehen verloren.</p>
+<div class="row"><button id="cancel-import" type="button">Abbrechen</button><button id="confirm-import" class="primary" type="button">Laden</button></div>
+</dialog>
+<aside id="tab-conflict" role="alert" hidden>Dieses Profil ist in einem anderen Tab weiter. Dort weiterspielen oder hier neu laden? <button id="tab-restore">Sicherung ansehen</button></aside>
+<div id="notice" role="status" hidden></div>
+<img id="piko-sleep" src="ressources/graphics/spiel/piko/piko-schlaf.png" alt="" hidden>
+<img id="piko-sprite" src="ressources/graphics/spiel/piko/piko-spielfigur.png" alt="" hidden>
+<img id="piko-walk" src="ressources/graphics/spiel/piko/piko-lauf.png" alt="" hidden>
+<img id="piko-side" src="ressources/graphics/spiel/piko/piko-seite.png" alt="" hidden>
+<img id="piko-back" src="ressources/graphics/spiel/piko/piko-ruecken.png" alt="" hidden>
+<dialog id="forest" aria-labelledby="forest-title">
+<button id="forest-close" class="dismiss" type="button" aria-label="Waldschätze schließen" autofocus>×</button>
+<div class="forest-head">
+  <img src="ressources/graphics/spiel/objekte/kompass.png" width="56" height="56" alt="">
+  <div><div class="kicker">Freiwillige Quests</div><h2 id="forest-title">Waldschätze</h2></div>
+  <span id="forest-total"></span>
+</div>
+<div id="forest-picks" role="group" aria-label="Schatz auswählen"></div>
+<div class="forest-panes">
+  <section class="forest-left" aria-labelledby="forest-name">
+    <h3 id="forest-name"></h3>
+    <p id="forest-task"></p>
+    <div id="forest-map" role="img"></div>
+    <div id="harvest-bag" hidden>
+      <img src="ressources/graphics/spiel/objekte/rucksack.png" width="42" height="42" alt="Rucksack">
+      <div id="harvest-slots" aria-hidden="true"></div>
+      <output id="harvest-amount"></output>
+    </div>
+    <div class="forest-status">
+      <p id="forest-state"></p>
+      <label id="harvest-path" hidden>Weg <select id="harvest-length" aria-label="Länge des Bambuswegs"></select></label>
+    </div>
+    <details id="forest-tip"><summary>Tipp von Piko</summary><p></p></details>
+  </section>
+  <section class="forest-right" aria-label="Dein Lösungsweg">
+    <div class="forest-modes" role="group" aria-label="Lösungsweg">
+      <button id="forest-python" type="button">Python</button>
+      <button id="forest-plan" type="button">Struktogramm</button>
+    </div>
+    <div id="forest-actions" role="group" aria-label="Anweisung einfügen"></div>
+    <textarea id="forest-code" aria-label="Python für den Waldschatz" placeholder="Schreibe hier deinen Code …" spellcheck="false" autocapitalize="off" maxlength="4096" wrap="off"></textarea>
+    <div id="harvest-header" hidden>
+      <select id="harvest-kind" aria-label="Schleife für den Plan" hidden><option value="">Schleife wählen …</option><option value="for">Wiederhole</option><option value="while">Solange</option></select>
+      <span></span><select id="harvest-select" aria-label="Schleifenkopf"></select><span></span>
+    </div>
+    <div id="forest-rows" aria-label="Dein Struktogramm"></div>
+    <div class="forest-controls pantry-actions">
+      <button id="forest-play" type="button" class="primary">▶ Prüfen</button>
+      <button id="forest-step" type="button">Einzelschritt</button>
+      <button id="forest-reset" type="button" aria-label="Piko zurück zum Start" title="Piko zurück zum Start">Neu starten</button>
+    </div>
+    <div id="forest-note" role="status"></div>
+    <button id="harvest-example" type="button" hidden>Weg ausprobieren</button>
+    <details id="harvest-quiz" hidden>
+      <summary>Welche Schleife passt?</summary>
+      <p id="harvest-question"></p>
+      <div role="group" aria-labelledby="harvest-question" class="row">
+        <button id="harvest-for" type="button">for</button>
+        <button id="harvest-while" type="button">while</button>
+        <button id="harvest-next" type="button" hidden>Weiter →</button>
+      </div>
+      <p id="harvest-reply" role="status"></p>
+    </details>
+  </section>
+</div>
+</dialog>
+<script src="src/lab.js"></script>
+<script src="src/python.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/pantry.js"></script>
+<script src="src/writing.js"></script>
+<script src="src/forest.js"></script>
+<script src="src/voice.js"></script>
+<script src="src/grading.js"></script>
+<script src="src/saves.js"></script>
+<script src="src/config.js"></script>
+<script src="src/game.js"></script>
+</html>

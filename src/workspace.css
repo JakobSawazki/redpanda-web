@@ -1,0 +1,215 @@
+/* Feste Arbeitsflächen: Meldungen ändern nicht den Platz der Welt oder des Editors. */
+#desk,.mission,.quest-more,.lab>section{min-width:0}
+.desk-tabs{display:flex;align-items:center;gap:4px;padding:4px;background:#dfece7;border-radius:16px;margin-bottom:8px;flex-wrap:wrap}
+.desk-tabs button{min-height:36px;border:0;background:transparent;box-shadow:none;padding:6px 12px}
+.desk-tabs button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #14393722}
+#compare-drafts{margin-left:auto;color:#005649}
+main:has(.forest) .lab{margin:0;gap:10px}
+#desk .card{min-width:0;padding:14px}
+#desk .editor{--base-height:clamp(170px,29vh,380px)}
+
+#desk .playback #trace,#voice-note{flex:1 0 100%;height:3.1em;max-height:3.1em;margin:0;padding:4px;line-height:1.28;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+#desk .playback{align-items:center;flex-wrap:wrap}
+#desk .lab>section>h2:first-child{margin:0 0 8px}
+#lab>section:first-child{display:flex;flex-direction:column}
+#lab #turn-lab{order:5}
+#desk .lab>section{scroll-snap-align:start}
+#desk .lab{display:grid;align-items:start}
+@media(min-width:960px){
+ .landscape:has(.forest){
+  display:grid;width:100%;max-width:none;gap:12px;align-items:start;
+  --split:min(calc(49% + var(--growth,0px) / 2), 64%, max(440px,calc(175vh - 420px + var(--growth,0px) / 2)));
+  grid-template-columns:var(--split) minmax(0,1fr);
+  grid-template-rows:auto 112px auto auto;
+ }
+ .landscape:has(.forest) header{grid-column:1/-1;margin:0;min-height:54px}
+ .landscape .world:has(.forest),.landscape .world:has(.forest) .sidebar,.landscape .world:has(.forest) #quest{display:contents}
+ .world:has(.forest)>div:first-child{grid-column:1;grid-row:3;min-width:0}
+ .world .mission{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 10px;align-content:center;align-self:stretch;position:relative;
+  background:#ffffffc9;border-radius:18px;padding:6px 12px 6px 88px;margin-right:82px}
+ .world .mission #quest-progress{position:absolute;left:12px;top:50%;transform:translateY(-50%)}
+ .world .mission .quest-heading,.world .mission h2{margin:0}
+ .world .mission #quest-text{grid-column:1}
+ .world .mission #quest-retry{grid-column:2;grid-row:1/3;align-self:center}
+ .world:has(:is(#speech,#voice-bubble):not([hidden])) .mission{grid-column:1;margin-right:0}
+ .world:has(#speech:not([hidden])) #feedback-end{display:none}
+ .mission #quest-text{margin:0;line-height:1.35}
+ .mission #quest-retry{margin:0}
+ .landscape:has(.forest) #desk{grid-column:2;grid-row:3/6}
+ .world:has(.forest) .inventory{position:absolute;right:14px;top:104px;width:74px;display:flex;flex-direction:column;align-items:end;z-index:2;pointer-events:none}
+ .inventory #backpack{pointer-events:auto}
+ .inventory #slots{position:absolute;right:0;top:100%;width:260px;pointer-events:none}
+ .world:has(.forest) .sidebar .inventory{display:flex}
+ .world .quest-more{grid-column:1;grid-row:5}
+ .world #speech,.world #voice-bubble{grid-column:2;grid-row:2;align-self:stretch;margin:0 82px 0 0;overflow:auto}
+ .world #voice-bubble:not([hidden]){display:grid;grid-template-columns:74px minmax(0,1fr);align-content:center;padding:6px 12px}
+ .world #voice-bubble img{grid-row:1/3;align-self:center}
+ .world #voice-words{align-self:center;max-height:3em}
+ .world #voice-question{margin:4px}
+ .world #voice-tips{grid-column:1;grid-row:4}
+ .world #voice-predict{margin:0 0 6px}
+ .world #speech.greeting{display:grid;grid-template-columns:96px 1fr auto;gap:10px;padding:6px 12px}
+ .world #speech.greeting #greeting-piko{width:96px}
+ .world #speech.greeting #words{font-size:16px}
+ #resize{left:calc(var(--split) - 5px);top:350px}
+ .world .mission h2{font-size:20px}
+ .world .mission #quest-text{font-size:15px}
+ .world .mission .kicker:empty{display:none}
+ .field-info{max-height:3.6em;overflow:auto}
+}
+@media(max-width:1699px){
+ #desk .lab{grid-template-columns:repeat(2,100%);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
+ #desk .lab>section{box-shadow:none}
+ #desk .lab>section>h2:first-child{display:none}
+}
+@media(min-width:1700px){
+ #desk .lab{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .desk-tabs{display:none}
+}
+@media(max-width:959px){
+ .landscape:has(.forest) #desk{margin-top:12px}
+ #desk .playback,#voice-lab>section:first-child>.row{position:sticky;top:0;z-index:2;background:#f3faf6}
+ #desk .lab{max-height:80vh;overflow-y:auto}
+ .desk-tabs button{font-size:14px;padding-inline:7px}
+}
+@media(max-width:420px){
+ #desk .card{padding:9px}
+ #voice-plan>div{flex-wrap:wrap}
+ #voice-plan>div input{min-width:4em}
+}
+
+/* Wenige beschriftete Aktionen, auch in kompakten Fenstergrößen. */
+#location{border:0;padding:0;order:0}
+#app-menu:popover-open{display:grid;gap:var(--gap);position:fixed;inset:72px 3vw auto auto;margin:0;
+ background:var(--sheet);border:var(--edge);border-radius:18px;padding:12px;width:min(280px,94vw);max-height:calc(100dvh - 90px);overflow:auto;box-shadow:0 10px 40px #14393747}
+#app-menu button{width:100%;padding:8px 14px;justify-content:start;border-radius:var(--radius);white-space:normal;overflow-wrap:anywhere}
+#app-menu #student-label{position:static;width:auto;height:auto;clip-path:none}
+#save,#menu-button{font-size:var(--small);padding:8px 12px;min-height:40px}
+.profile-actions .highlight{outline:3px solid #995400;box-shadow:0 0 0 6px #ffd66469}
+#world-reset,#fit{font-size:var(--small);width:auto;right:auto;gap:4px;padding:4px 8px;min-height:32px;background:#fffffff5}
+#world-reset{left:max(1%,50% - 143px)}
+#fit{left:calc(50% + 50px)}
+#desk .playback>button,#lab #step-plan,#lab #add{font-size:var(--small);width:auto;gap:5px;padding:6px 10px;min-height:38px;height:auto;border-radius:var(--radius)}
+#desk .row{gap:6px;flex-wrap:wrap}
+#desk.exploring :is(#pause,#reset,#compare-drafts),#desk.exploring #lab>section:last-child>*:not(h2,#plan-note,#diagram){display:none}
+#desk.exploring #plan-note{padding:10px}
+#more-toggle{display:list-item;cursor:pointer;font-weight:650;padding:10px}
+#more[open] button{margin:var(--gap) 0}
+#notice{top:12px;bottom:auto;max-width:36vw;max-height:56px;overflow:auto;text-align:center;padding:6px 12px;font-size:var(--small)}
+#status.error,#trace.error,#preview.error,#voice-note.error,.pantry-actions~[aria-live] .error,#forest-note.error{color:var(--danger);background:#fff0e8;border-radius:8px}
+:is(#trace,#preview,#forest-note,#status).error:before{content:"⚠ Fehler · "}
+main button:disabled{opacity:1;color:#40585b;background:#e4eeea;border-color:#c3d6cf}
+main button.primary:enabled,dialog button.primary:enabled{color:white;background:var(--accent)}
+main #check-plan,main:has(#quest-retry:not([hidden])) button.primary:not(#quest-retry){background:var(--sheet);color:var(--pine)}
+dialog:is(#writing,#pantry,#forest) .pantry-actions{display:flex;align-items:center;gap:var(--gap);flex-wrap:wrap;margin:12px 0}
+dialog:is(#writing,#pantry,#forest) .pantry-actions button{border-radius:var(--radius);font-size:var(--small);min-height:40px;padding:8px 12px}
+body :focus-visible{outline:3px solid #075ab1!important;outline-offset:1px;box-shadow:0 0 0 5px white}
+@media(max-width:959px){
+ #notice{inset:0 auto auto 50%;position:sticky;display:block;margin:auto;transform:none;max-width:95vw}
+}
+@media(max-width:520px){
+ #world-reset svg,#fit svg,#desk .playback button svg{display:none}
+ #world-reset{left:4px}
+ #fit{left:auto;right:4px}
+ #menu-button,#save,.profile-actions #xp{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+#pantry-reset,#writing-reset,#forest-reset{width:auto;height:auto}
+#app-menu #profile-button #student-label{display:block;max-width:none}
+@media(min-width:960px){#pantry,#writing{height:min(820px,92dvh);overflow-y:auto;scrollbar-gutter:stable}}
+
+/* Struktogramme: Das Modell bleibt der gespeicherte Baum. Nur die aktive Zeile zeigt Werkzeuge. */
+#diagram{display:block;gap:0;--line:1px solid #33594d;background:#fcfffc}
+#diagram:has(.block){border:var(--line)}
+#diagram :is(.ns-sequence,.ns-loop,.fork)+*{border-top:var(--line)}
+#diagram .block{display:block;padding:10px;border:0;background-color:transparent;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+#diagram .block:focus-visible,#diagram .block:is(:focus-within,.hold-tools){outline-offset:-3px}
+#diagram .ns-body{border-top:var(--line);border-left:var(--line);margin-left:24px;min-height:40px}
+#diagram .fork{border-inline:0;border-bottom:0;background:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+#diagram .decision{padding:10px 6px 46px;min-height:90px}
+#diagram .decision code{position:relative;background:#fcfffc;padding:0 4px;box-decoration-break:clone}
+#diagram .arm{padding:0;min-width:0;border-color:#33594d}
+#diagram .ns-empty{text-align:center;padding:10px}
+#diagram .ns-tools{display:none}
+#diagram .block:is(:focus-within,.hold-tools) .ns-tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding-top:6px}
+#diagram .ns-tools :is(button,input,select){min-width:0;max-width:100%;min-height:32px;padding:4px 8px}
+#diagram .ns-tools button{min-width:min(36px,100%)}
+#diagram .block.plan-current{background-color:#ffdf92}
+#diagram .block.plan-current code{background:transparent}
+#voice-plan>div{border:1px solid #33594d;margin:0;padding:6px;background:#fcfffc;flex-wrap:wrap}
+#voice-plan>div+div{border-top:0}
+#voice-plan>div:not(:is(:focus-within,.hold-tools)) button,.turn-row:not(:is(:focus-within,.hold-tools))>button{display:none}
+#voice-plan>div:not(:is(:focus-within,.hold-tools)) input,.turn-row:not(:is(:focus-within,.hold-tools)) input{box-shadow:none;background:none;border-color:transparent;padding:0}
+#pantry-rows .pantry-row{background:#fcfffc;min-height:42px}
+#pantry-rows .pantry-row.active{background:#cef1dd}
+#pantry-rows .pantry-row:not(:is(:focus-within,.hold-tools)){display:block;cursor:pointer;padding:10px}
+#pantry-rows .pantry-row:not(:is(:focus-within,.hold-tools))>:not(.ns-caption),#pantry-rows .pantry-row:is(:focus-within,.hold-tools) .ns-caption{display:none}
+#pantry-rows .pantry-row:not(:is(:focus-within,.hold-tools)) .ns-caption{display:block;overflow-wrap:anywhere}
+#turn-body .turn-row{padding:0}
+#turn-body .turn-row button{margin-right:6px}
+#diagram .fork:first-child{border-top:0}
+#diagram .decision:is(:focus-within,.hold-tools)::before{display:none}
+#diagram{max-width:780px}
+#diagram .ns-tools span{background:none}
+
+/* Das Bild beschreibt den Lauf; der Zahlenwert bleibt auch ohne Bewegung lesbar. */
+.effect{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:var(--small);font-weight:650;
+ color:#143932;background:var(--sheet);border-radius:var(--radius);padding:5px 8px;margin-block:6px}
+.effect-stage{position:relative;display:flex;align-items:center;min-width:0;max-width:100%;height:34px}
+.effect .actor,.effect .door,.effect .store{width:34px;height:34px;object-fit:contain}
+.effect .door.closed{position:absolute;right:0;opacity:0}
+.effect .bundle,#pantry-bundles .effect .bundle{width:22px;min-width:0;height:22px;object-fit:contain}
+.effect .recipient,.effect .puzzle{padding:3px;color:#69386d}
+#gift-scene .given:first-of-type,#gift-scene .bundle:not(.given)+.given{margin-left:64px}
+.effect-skip{font-size:var(--small);padding:4px 8px;min-height:30px}
+
+#pantry-bundles:has(#pantry-scene:not([hidden])){max-width:min(100%,358px);min-width:0}
+#pantry-scene{position:relative;margin:0;padding:0 56px 0 0;background:none;gap:4px;width:100%;height:42px}
+#pantry-scene .effect-stage{flex:1 1 32px;min-width:0}
+
+#pantry-scene .effect-skip{position:absolute;right:0}
+#pantry-scene .delivered{margin-left:24px}
+#pantry-scene .store{order:-1}
+#pantry-bundles #pantry-scene :is(.store,.actor){flex:none;width:38px;height:38px}
+#pantry-scene .effect-stage:has(.store){gap:4px;flex:0 0 auto}
+
+
+@media(max-width:520px){#pantry-scene{height:auto;min-height:46px}.effect .bundle{width:16px}}
+#pantry-scene .effect-stage:has(.bundle){display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-content:center}
+#pantry-bundles #pantry-scene .bundle{height:19px;width:100%}
+#pantry-scene:not(:has(.effect-skip)){padding-right:0}
+
+#gift-scene{grid-column:2;padding:0;margin:0;background:none}
+#gate-scene{grid-column:2;grid-row:1/3;max-width:246px;align-self:center;justify-content:center}
+@media(min-width:960px){.world .mission:has(#gate-scene:not([hidden])) #quest-retry{grid-column:3}}
+#pantry-scene .effect-label{white-space:nowrap;line-height:1.15;flex:none}
+#pantry-bundles:has(#pantry-scene:not([hidden])){flex-basis:358px}
+#pantry-scene:has(.store){height:auto;min-height:42px}
+@media(max-width:520px){#pantry-scene{padding-right:0}#pantry-scene .effect-skip{position:static}}
+@media(max-width:1699px){#voice-compare{display:none}}
+@media(min-width:960px){
+ :is(#gate-scene,#gift-scene) .effect-stage{height:42px}
+ :is(#gate-scene,#gift-scene) :is(.actor,.door){width:42px;height:42px}
+ #gift-scene .bundle{height:28px}
+}
+#gift-scene .recipient{white-space:nowrap;flex:none}
+#gift-scene .actor{flex:none}
+#gift-scene .effect-stage{flex:1 0 100%;justify-content:center}
+#gift-scene .effect-label{flex:1}
+#gift-scene .effect-skip{min-height:26px;padding-block:2px}
+#voice-bubble:has(#gift-scene:not([hidden])){row-gap:0}
+.world .mission #mission-tools{grid-column:2;grid-row:1/3;align-self:center}
+#mission-tools:empty,#mission-tools:has(#pantry-open[hidden]),#voice-help:empty{display:none}
+#mission-tools #pantry-open{margin:0}
+.voice-feedback{display:flex;align-items:center;gap:8px;flex:1 0 100%;min-width:0}
+.voice-feedback #voice-note{flex:1;min-width:0}
+#voice-hint{flex:none;width:auto;height:auto;min-height:38px;border-radius:var(--radius);padding:6px 10px;font-size:var(--small)}
+.give-feedback{display:grid;gap:4px;justify-items:start;max-width:225px}
+.give-feedback small{font-size:var(--small);line-height:1.3;color:#385751}
+.give-feedback button{min-height:38px;font-size:var(--small);padding:6px 12px;border-radius:var(--radius)}
+.give-feedback button:before{content:"↗";font-size:1.15em}
+#feedback-menu{max-width:none;padding-top:6px;border-top:var(--edge)}
+#feedback-end{grid-column:2;grid-row:1/3;align-self:center}
+@media(max-width:959px){#feedback-end{margin-top:8px}}
