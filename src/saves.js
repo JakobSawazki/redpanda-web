@@ -167,7 +167,7 @@ function createSaves({
     requireSave(Array.isArray(list)&&list.every(id=>skippableIds.includes(id))&&new Set(list).size===list.length);
     return list.slice();
   }
-  const appVersion='0.9.2';
+  const appVersion='0.9.3';
   class NewerSave extends Error{
     constructor(){super('Dieser Spielstand stammt aus einer neueren RedPanda-Version. Öffne die aktuelle Version.');}
   }

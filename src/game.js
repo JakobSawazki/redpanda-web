@@ -946,6 +946,15 @@ function aimForward(task){
   if(arrived&&!aimed&&!travelling&&!profile.gate.task&&!profile.gate.completed.length)$('destination').value='gate';
   aimed=arrived;
 }
+$('app-menu').addEventListener('beforetoggle',e=>{if(e.newState==='open')positionMenu();});
+function positionMenu(){
+  const rect=$('menu-button').getBoundingClientRect(),style=$('app-menu').style;
+  style.setProperty('--menu-top',Math.max(8,rect.bottom+6)+'px');
+  style.setProperty('--menu-right',Math.max(0,document.documentElement.clientWidth-rect.right)+'px');
+}
+for(const event of ['resize','scroll'])window.addEventListener(event,()=>{
+  if($('app-menu').matches(':popover-open'))positionMenu();
+});
 $('app-menu').onclick=e=>{if(e.target.closest('button'))$('app-menu').hidePopover?.();};
 // Keine Vorabverbindung und keine Spiel- oder Profildaten im Formularaufruf.
 function setupFeedback(){
@@ -961,14 +970,16 @@ function setupFeedback(){
     hint.id=host.id+'-hint';
     hint.textContent='Freiwillig und anonym. Dafür brauchst du Internet.';
     button.type='button';
-    button.textContent='Rückmeldung geben';
+    button.textContent=host===menu?'Feedback':'Rückmeldung geben';
+    if(host===menu)hint.setAttribute('role','tooltip');
     button.setAttribute('aria-describedby',hint.id);
     button.onclick=()=>{
       if(navigator.onLine!==false)window.open(url,'_blank','noopener,noreferrer');
     };
     const sync=()=>{
       button.disabled=navigator.onLine===false;
-      button.title=button.disabled?'Du bist offline.':'Formular in einem neuen Tab öffnen';
+      if(host===menu)hint.textContent='Freiwillig und anonym. Dafür brauchst du Internet.'+(button.disabled?' Du bist offline.':'');
+      else button.title=button.disabled?'Du bist offline.':'Formular in einem neuen Tab öffnen';
     };
     window.addEventListener('online',sync);
     window.addEventListener('offline',sync);
@@ -1781,6 +1792,7 @@ function paintWorld(){
   $('zoom-level').textContent=Math.round(camera.zoom*100)+' %';
   board.classList.toggle('movable',view.canMove);
   board.style.width=width+'px';board.style.height=height+'px';
+  $('resize').style.top=height/2+'px';
   const bw=Math.round(width*px),bh=Math.round(height*px);
   if(board.width!==bw||board.height!==bh){board.width=bw;board.height=bh;}
   ctx.setTransform(1,0,0,1,0,0);
@@ -2346,11 +2358,15 @@ $('open-valley').onclick=()=>{
   $('valley').showModal();
 };
 $('close-valley').onclick=()=>$('valley').close();
-$('profile-button').onclick=()=>{
-  pause();
+const profileHint='Enter: Änderungen übernehmen · Esc: Eingaben verwerfen';
+function resetProfileFields(){
   $('student-first').value=student.first;
   $('student-name').value=student.name;$('student-class').value=student.group;
   $('student-error').textContent='';
+  $('profile-hint').textContent=profileHint;
+}
+function showProfile(){
+  resetProfileFields();
   const fresh=!student.first,points=totalXP(profile,mastered);
   const completed=Number(exploration!=='open'&&!skipped.includes('intro'))+Object.keys(extraQuests).filter(id=>mastered.includes(id)).length+Object.keys(story).reduce((sum,id)=>sum+profile[id].completed.length,0);
   const count=1+Object.keys(extraQuests).length+Object.values(story).reduce((sum,r)=>sum+r.length,0);
@@ -2371,9 +2387,6 @@ $('profile-button').onclick=()=>{
   $('level-meter').value=remaining?points%perLevel:$('level-meter').max;
   $('next-level').textContent=!remaining?'Höchstes Level erreicht':(allDone?'Hauptquests geschafft · ':'')+target+' XP bis '+(target===remaining?'zum Maximum ('+maxQuestXP+' XP)':'Level '+(level+1));
   $('level-card').hidden=$('achievements').hidden=fresh&&!points;
-  $('achievements').open=false;
-  $('apply-student').hidden=false;
-  for(const field of ['name','class'])$('edit-'+field).hidden=true;
   $('awards').replaceChildren();
   const intro=document.createElement('li');
   const mark=(earned,id)=>earned?'✓ ':skipped.includes(id)?'⏭ ':'○ ';
@@ -2428,33 +2441,55 @@ $('profile-button').onclick=()=>{
     return item;
   }));
   $('resume-guest').hidden=!fresh||!localCopy(student);
+}
+$('profile-button').onclick=()=>{
+  pause();
+  $('achievements').open=false;
+  showProfile();
   $('student-dialog').showModal();
   $('student-first').focus();
 };
-function closeProfile(){
+function profileChanged(){
+  return $('student-first').value!==student.first||$('student-name').value!==student.name||$('student-class').value!==student.group;
+}
+function closeProfile(keepOpen=false){
   const first=$('student-first').value.trim(),name=$('student-name').value.trim().normalize('NFC'),group=$('student-class').value.trim();
-  if(!first&&!name&&!group&&!student.name){$('student-dialog').close();return true;}
+  if(!keepOpen&&!profileChanged()){$('student-dialog').close();return true;}
   if(!first||!validName(name)||!validClass(group)){
     $('student-error').textContent='Vorname, Account wie max.mus und Klasse ausfüllen.';return;
   }
   const next={first,name,group};
   if(profileKey(next)!==profileKey(student)&&offerRecovery(next))return;
-  acceptProfile(next);
+  acceptProfile(next,false,keepOpen);
   return true;
 }
-function acceptProfile(next,force=false){
-  student=next;updateStudent();$('student-dialog').close();
+function acceptProfile(next,force=false,keepOpen=false){
+  student=next;updateStudent();
+  if(keepOpen){
+    showProfile();
+    $('profile-hint').textContent='✓ Übernommen';
+  }else $('student-dialog').close();
   checkpoint(force);
   if(!guided)welcome();
   return true;
 }
-$('student-form').onsubmit=e=>{e.preventDefault();closeProfile();};
-$('cancel-student').onclick=closeProfile;
-$('student-dialog').oncancel=e=>{
+$('student-form').oninput=()=>{
+  $('profile-hint').textContent=profileHint;
+  $('student-error').textContent='';
+};
+$('student-form').onkeydown=e=>{
+  if(e.key!=='Enter'||e.isComposing||e.target.tagName!=='INPUT')return;
   e.preventDefault();
-  const first=$('student-first').value.trim(),name=$('student-name').value.trim().normalize('NFC'),group=$('student-class').value.trim();
-  if(first&&validName(name)&&validClass(group))closeProfile();
-  else $('student-dialog').close();
+  const missing=['student-first','student-name','student-class'].map($).find(field=>!field.value.trim());
+  if(missing&&!student.name){missing.focus();return;}
+  closeProfile(true);
+};
+$('student-form').onsubmit=e=>{e.preventDefault();closeProfile(true);};
+$('cancel-student').onclick=()=>closeProfile();
+$('student-dialog').oncancel=e=>{
+  if(!profileChanged()&&!$('student-error').textContent)return;
+  e.preventDefault();resetProfileFields();
+  $('profile-hint').textContent='Änderungen verworfen.';
 };
 function saveData(){
   captureArea();
